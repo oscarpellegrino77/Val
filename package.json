@@ -1,0 +1,14 @@
+{
+  "name": "nexus-ssh-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bridge local para conectar Nexus PWA con shell local y servidores SSH autorizados",
+  "main": "nexus-bridge.js",
+  "scripts": {
+    "start": "node nexus-bridge.js"
+  },
+  "dependencies": {
+    "ssh2": "^1.16.0",
+    "ws": "^8.18.0"
+  }
+}

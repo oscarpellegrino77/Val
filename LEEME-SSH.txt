@@ -1,0 +1,19 @@
+NEXUS — BRIDGE SSH (ARCHIVO APARTE)
+
+Los archivos de la PWA (index.html, manifest.webmanifest y sw.js) contienen la interfaz del agente, el Tasker y el cliente que pide permiso antes de cada comando. nexus-bridge.js es el proceso que se ejecuta en tu propia laptop/servidor y hace de puente entre la página y SSH.
+
+Instalación en Linux/macOS/WSL:
+  1. Copiá nexus-bridge.js y package.json a una carpeta.
+  2. Instalá Node.js 18 o superior.
+  3. En esa carpeta ejecutá: npm install
+  4. Ejecutá: node nexus-bridge.js
+  5. El bridge imprime su URL/puerto y un token. Pegalos en Nexus: Ajustes → Conectores.
+
+En la app, agregá una credencial SSH con etiqueta, host, usuario y contraseña o clave privada. El modelo recibe solo la etiqueta. Antes de cada comando la aplicación muestra el comando propuesto y espera tu aprobación explícita.
+
+Seguridad:
+- No publiques ni compartas el token del bridge.
+- No abras el puerto 8787 a Internet. Usalo en tu LAN; si necesitás acceso remoto, configurá WSS detrás de un túnel/reverse proxy con autenticación y TLS.
+- El bridge puede ejecutar comandos con los permisos del usuario que lo inicia; si lo ejecutás como root, los comandos tendrán permisos root. Recomendado: usar un usuario limitado y SSH por clave con permisos mínimos.
+- No guardes contraseñas/llaves en un equipo compartido.
+- El navegador debe poder alcanzar el bridge. Si sirves la PWA por HTTPS, los navegadores bloquean ws://; necesitás wss:// con TLS o probar ambos por HTTP dentro de una red local.
